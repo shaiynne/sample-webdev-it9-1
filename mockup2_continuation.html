@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock Up 2</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    header {
+      background-color: white;
+      color: #12304d;
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 20px;
+      font-size: 0.9em;
+      font-weight: bold;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #12304d;
+      padding: 15px 40px;
+      font-weight: bold;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+    .logo1 {
+      color: #facc15;
+    }
+    .logo2 {
+      color: white;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .social-icons img{
+      width:14px;
+      height:14px;
+      margin-left:12px;
+      vertical-align:middle;
+      cursor:pointer;
+      }
+
+
+    section.hero {
+      position: relative;
+      height: 700px;
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      overflow: hidden;
+    }
+
+    section.hero .background-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    section.hero .background-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    section.hero .overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    section.hero .content {
+  position: relative;
+  z-index: 2;
+  max-width: 768px;
+  margin-left: 0; 
+  margin-right: auto;
+  padding-left: 60px; 
+  padding-right: 24px;
+  color: white; 
+  text-align: left; 
+}
+
+    section.hero h1 {
+      font-weight: 900;
+      font-size: 2.25rem; 
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    @media (min-width: 1024px) {
+      section.hero h1 {
+        font-size: 3.75rem; 
+      }
+    }
+
+    section.hero h1 .highlight-yellow {
+      color: #fbbf24; 
+    }
+
+    section.hero p {
+      margin-top: 1.5rem; 
+      color: #d1d5db; 
+      line-height: 1.625;
+      max-width: 450px; 
+    }
+
+    section.hero .button-group {
+      margin-top: 2rem; 
+      display: flex;
+      gap: 1rem; 
+    }
+
+    section.hero button.primary-btn,
+    section.hero button.secondary-btn {
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.75rem 2rem;
+      cursor: pointer;
+      border: none;
+      color: white;
+      transition: background-color 0.3s ease;
+    }
+
+    section.hero button.primary-btn {
+      background-color: #001d3d;
+    }
+
+    section.hero button.primary-btn:hover {
+      background-color: #1e293b; 
+    }
+
+    section.hero button.secondary-btn {
+      background-color: #003566;
+    }
+
+    section.hero button.secondary-btn:hover {
+      background-color: #334155; 
+    }
+
+
+    button.more-btn {
+      position: absolute;
+      top: 1.5rem; 
+      right: 2.5rem; 
+      z-index: 10;
+      background-color: #facc15; 
+      color: #12304d;
+      padding: 0.5rem 1.5rem;
+      font-weight: 700;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button.more-btn:hover {
+      background-color: #eab308;
+    }
+
+    .features {
+background-color: #f1f5f9;
+padding: 60px 40px;
+display: flex;
+justify-content: center; /* Center the feature section */
+}
+
+.feature-box {
+background-color: white;
+padding: 40px 20px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+border-radius: 8px;
+margin-top: -50px; /* Slightly hanging */
+width: 100%;
+max-width: 1200px; /* Limit width */
+}
+
+.feature-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 30px;
+}
+
+.feature-card {
+position: relative;
+height: 220px;
+color: white;
+padding: 30px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+background-size: cover;
+background-position: center;
+overflow: hidden;
+}
+
+/* Dark overlay */
+.feature-card::before {
+content: "";
+position: absolute;
+inset: 0;
+background-color: rgba(18, 48, 77, 0.85);
+z-index: 0;
+}
+
+.feature-card h3,
+.feature-card p {
+position: relative;
+z-index: 1;
+}
+
+.feature-card h3 {
+color: #facc15;
+margin-bottom: 8px;
+font-size: 18px;
+font-weight: 700;
+}
+
+.feature-card p {
+font-size: 14px;
+line-height: 1.6;
+color: #e5e7eb;
+}
+
+.about {
+  background-color: white;
+  padding: 80px 40px;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about h2 {
+  font-size: 32px;
+  color: #12304d;
+  margin-bottom: 20px;
+  font-weight: bolder ;
+}
+
+.about p {
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 4px;
+}
+
+footer {
+background-color: #0f172a;
+color: #cbd5f5;
+padding: 40px 20px;
+}
+
+.footer-line {
+height: 1px;
+background-color: #334155;
+margin-bottom: 25px;
+}
+
+.footer-content {
+max-width: 1200px;
+margin: auto;
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 20px;
+}
+
+.footer-content .footer-left,
+.footer-content .footer-right {
+flex: 1;
+color: white;
+}
+
+.footer-left .social-icons {
+display: flex;
+gap: 15px;
+}
+
+.footer-left .social-icons a {
+font-size: 18px;
+color: #facc15;
+}
+
+.footer-left .social-icons a:hover {
+color: #eab308;
+}
+
+.footer-left .subscribe {
+margin-top: 20px;
+}
+
+.footer-left .subscribe input {
+padding: 10px;
+border: 1px solid #334155;
+border-radius: 5px;
+margin-right: 10px;
+}
+
+.footer-left .subscribe button {
+background-color: #facc15;
+color: #12304d;
+padding: 10px 20px;
+font-weight: 600;
+border: none;
+cursor: pointer;
+}
+
+.footer-left .subscribe button:hover {
+background-color: #eab308;
+}
+
+.footer-right .footer-links a {
+color: #facc15;
+text-decoration: none;
+margin-right: 15px;
+font-size: 14px;
+}
+
+.footer-right .footer-links a:hover {
+text-decoration: underline;
+}
+
+.footer-bottom {
+text-align: center;
+color: #e5e7eb;
+margin-top: 30px;
+}
+
+.footer-bottom p {
+margin: 0;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div>+1 541-754-3010 | info@cubec.com</div>
+    <div class="social-icons">
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/128/20/20837.png"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/128/3621/3621473.png"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/128/2111/2111483.png"></a>
+      </div>
+      </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo1">BE</span>
+      <span class="logo2">ADVICES</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">News</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="background-image">
+      <img src="https://brighterbox.com/blog/sites/default/files/rsz_resize_blog_image_12.png" alt="Financial Expert" />
+      <div class="overlay"></div>
+    </div>
+
+    <button class="more-btn">MORE</button>
+
+    <div class="content">
+      <h1>
+        THE <span class="highlight-yellow">EXPERT</span> GROWE<br />
+        FINANCIAL ADVICE
+      </h1>
+
+      <p>
+        The expert grow financial advice empowers you to take control of your financial future.
+        Grow wealth, reduce risk, and plan with confidence.
+      </p>
+
+      <div class="button-group">
+        <button class="primary-btn">GET STARTED NOW</button>
+        <button class="secondary-btn">LEARN MORE</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-box">
+      <div class="feature-grid">
+        <div class="feature-card" style="background-image: url('https://images.unsplash.com/photo-1556761175-4b46a572b786');">
+          <h3>We Innovate</h3>
+          <p>We believe that specialization is the key element to the success.</p>
+        </div>
+  
+        <div class="feature-card" style="background-image: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');">
+          <h3>Performance</h3>
+          <p>We believe that specialization is the key element to the success.</p>
+        </div>
+  
+        <div class="feature-card" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e');">
+          <h3>A Full Service</h3>
+          <p>We believe that specialization is the key element to the success.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+<section class="about">
+  <div class="about-container">
+    <div>
+      <h2>
+        We have 15 years experience & <br />
+        We provide best solution for <br />
+        grow your business
+      </h2>
+
+      <p>
+        With over 15 years of proven experience, 
+        we have built a reputation for delivering reliable and innovative solutions that help businesses thrive. 
+        Our expertise spans across industries, 
+        allowing us to understand unique challenges and craft strategies that drive measurable growth. 
+        By combining knowledge, dedication, and creativity, 
+        we ensure that every client receives tailored support designed to maximize success.
+      </p>
+
+      <p>
+        We don’t just provide services—we provide the best solutions to help your business grow. 
+        From streamlining operations to unlocking new opportunities, 
+        our approach is focused on sustainable progress and long-term results. 
+        Partnering with us means gaining a trusted ally committed to 
+        guiding your business toward greater efficiency, profitability, and market impact
+      </p>
+    </div>
+
+    <div>
+      <img src= "https://png.pngtree.com/png-clipart/20250416/original/pngtree-corporate-headshot-female-png-image_20814339.png"
+          alt="Business Woman">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-line"></div>
+
+  <div class="footer-content">
+    <div class="footer-left">
+      <p>Stay Connected</p>
+      <div class="social-icons">
+        <a href="#">Portfolio</a>
+        <a href="#">Events</a>
+        <a href="#">Support</a>
+      </div>
+
+      <div class="subscribe">
+        <input type="email" placeholder="Enter your email address" />
+        <button>Sign Up</button>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+
+      <p>BeAdvices - Rue de la République 45, Appartement 12B, 75003 Paris, France</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 BeAdvices. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
